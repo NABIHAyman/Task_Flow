@@ -1,9 +1,9 @@
-import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Component, computed, signal } from '@angular/core';
+import { TaskCard } from '../task-card/task-card';
 import { Task } from '../task.model';
 
 @Component({
-  imports: [DatePipe, UpperCasePipe],
+  imports: [TaskCard],
   selector: 'app-task-list',
   styleUrl: './task-list.scss',
   templateUrl: './task-list.html',
@@ -25,6 +25,12 @@ export class TaskList {
       priority: 'medium',
     };
     this.tasks.update((items) => [...items, task]);
+  }
+
+  onCompleted(id: number) {
+    this.tasks.update((items) =>
+      items.map((task) => (task.id === id ? { ...task, completed: true } : task)),
+    );
   }
 
   clear() {

@@ -6,12 +6,7 @@
 } @else {
   <ul>
     @for (task of tasks(); track task.id) {
-      <li>
-        {{ task.title | uppercase }} (priorité : {{ task.priority }})
-        @if (task.dueDate) {
-          — échéance : {{ task.dueDate | date: 'dd/MM/yyyy' }}
-        }
-      </li>
+      <app-task-card [task]="task" (completed)="onCompleted($event)" />
     }
   </ul>
   <button (click)="clear()">Vider la liste</button>

@@ -1,15 +1,18 @@
-@if (tasks.length === 0) {
-<p class="empty">Aucune tâche pour l’instant</p>
+<p>{{ count() }} tâche(s)</p>
+<button (click)="add()">Ajouter une tâche</button>
+
+@if (tasks().length === 0) {
+  <p class="empty">Aucune tâche pour l’instant</p>
 } @else {
-<ul>
-    @for (task of tasks; track task.id) {
-    <li>
+  <ul>
+    @for (task of tasks(); track task.id) {
+      <li>
         {{ task.title | uppercase }} (priorité : {{ task.priority }})
         @if (task.dueDate) {
-        — échéance : {{ task.dueDate | date: 'dd/MM/yyyy' }}
+          — échéance : {{ task.dueDate | date: 'dd/MM/yyyy' }}
         }
-    </li>
+      </li>
     }
-</ul>
-<button (click)="clear()">Vider la liste</button>
+  </ul>
+  <button (click)="clear()">Vider la liste</button>
 }

@@ -11,8 +11,8 @@ export class TaskService {
 
   readonly tasks = this.state.asReadonly();
 
-  add(task: Task) {
-    this.state.update((items) => [...items, task]);
+  add(task: Omit<Task, 'id'>) {
+    this.state.update((items) => [...items, { ...task, id: Date.now() }]);
   }
 
   complete(id: number) {

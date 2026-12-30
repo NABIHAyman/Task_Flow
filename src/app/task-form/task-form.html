@@ -1,0 +1,13 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <label for="title">Titre</label>
+  <input id="title" type="text" formControlName="title" />
+
+  <label for="priority">Priorité</label>
+  <select id="priority" formControlName="priority">
+    <option value="low">Basse</option>
+    <option value="medium">Moyenne</option>
+    <option value="high">Haute</option>
+  </select>
+
+  <button type="submit">Ajouter</button>
+</form>

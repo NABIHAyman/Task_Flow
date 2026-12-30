@@ -2,10 +2,11 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Modal } from '../modal/modal';
 import { TaskCard } from '../task-card/task-card';
+import { TaskForm } from '../task-form/task-form';
 import { TaskService } from '../task.service';
 
 @Component({
-  imports: [FormsModule, Modal, TaskCard],
+  imports: [FormsModule, Modal, TaskCard, TaskForm],
   selector: 'app-task-list',
   styleUrl: './task-list.scss',
   templateUrl: './task-list.html',
@@ -17,15 +18,6 @@ export class TaskList {
   query = signal('');
   confirmClear = signal(false);
   count = computed(() => this.tasks().length);
-
-  add() {
-    this.taskService.add({
-      id: Date.now(),
-      title: 'Nouvelle tâche',
-      completed: false,
-      priority: 'medium',
-    });
-  }
 
   onCompleted(id: number) {
     this.taskService.complete(id);

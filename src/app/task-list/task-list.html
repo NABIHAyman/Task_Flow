@@ -3,7 +3,7 @@
 <p>Recherche : {{ query() }}</p>
 
 <p>{{ count() }} tâche(s)</p>
-<button (click)="add()">Ajouter une tâche</button>
+<app-task-form />
 
 @if (tasks().length === 0) {
   <p class="empty">Aucune tâche pour l’instant</p>

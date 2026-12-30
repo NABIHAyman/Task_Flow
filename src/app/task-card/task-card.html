@@ -1,4 +1,6 @@
-<h3>{{ task().title | uppercase }}</h3>
+<h3>
+  <a [routerLink]="['/tasks', task().id]">{{ task().title | uppercase }}</a>
+</h3>
 <p>Priorité : {{ task().priority }}</p>
 
 @if (task().dueDate) {

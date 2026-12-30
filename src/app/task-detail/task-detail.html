@@ -1,0 +1,13 @@
+<a routerLink="/tasks">Retour à la liste</a>
+
+@if (task(); as task) {
+  <h2>{{ task.title }}</h2>
+  <p>Priorité : {{ task.priority }}</p>
+  <p>Statut : {{ task.completed ? 'terminée' : 'à faire' }}</p>
+
+  @if (task.dueDate) {
+    <p>Échéance : {{ task.dueDate | date: 'dd/MM/yyyy' }}</p>
+  }
+} @else {
+  <p>Cette tâche n’existe pas.</p>
+}

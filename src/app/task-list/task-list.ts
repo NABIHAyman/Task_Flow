@@ -2,9 +2,10 @@ import { Component, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TaskCard } from '../task-card/task-card';
 import { Task } from '../task.model';
+import { Modal } from '../modal/modal';
 
 @Component({
-  imports: [FormsModule, TaskCard],
+  imports: [FormsModule, Modal, TaskCard],
   selector: 'app-task-list',
   styleUrl: './task-list.scss',
   templateUrl: './task-list.html',
@@ -17,6 +18,7 @@ export class TaskList {
   ]);
 
   query = signal('');
+  confirmClear = signal(false);
   count = computed(() => this.tasks().length);
 
   add() {
@@ -37,5 +39,6 @@ export class TaskList {
 
   clear() {
     this.tasks.set([]);
+    this.confirmClear.set(false);
   }
 }

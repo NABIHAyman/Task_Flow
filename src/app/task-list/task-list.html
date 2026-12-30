@@ -11,5 +11,13 @@
   @for (task of tasks(); track task.id) {
     <app-task-card [task]="task" (completed)="onCompleted($event)" />
   }
-  <button (click)="clear()">Vider la liste</button>
+  <button (click)="confirmClear.set(true)">Vider la liste</button>
+}
+
+@if (confirmClear()) {
+  <app-modal (closed)="confirmClear.set(false)">
+    <h2 modal-title>Vider la liste ?</h2>
+    <p>Toutes les tâches seront supprimées.</p>
+    <button (click)="clear()">Oui, tout supprimer</button>
+  </app-modal>
 }

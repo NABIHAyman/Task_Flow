@@ -1,9 +1,10 @@
 import { Component, computed, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { TaskCard } from '../task-card/task-card';
 import { Task } from '../task.model';
 
 @Component({
-  imports: [TaskCard],
+  imports: [FormsModule, TaskCard],
   selector: 'app-task-list',
   styleUrl: './task-list.scss',
   templateUrl: './task-list.html',
@@ -15,6 +16,7 @@ export class TaskList {
     { id: 3, title: 'Créer TaskFlow', completed: false, priority: 'low' },
   ]);
 
+  query = signal('');
   count = computed(() => this.tasks().length);
 
   add() {

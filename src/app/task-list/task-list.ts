@@ -1,5 +1,7 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, DestroyRef, inject, OnInit, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { interval, map } from 'rxjs';
 import { Modal } from '../modal/modal';
 import { TaskCard } from '../task-card/task-card';
 import { TaskForm } from '../task-form/task-form';
@@ -13,6 +15,7 @@ import { TaskService } from '../task.service';
 })
 export class TaskList implements OnInit {
   private taskService = inject(TaskService);
+  private destroyRef = inject(DestroyRef);
 
   tasks = this.taskService.tasks;
   query = signal('');
@@ -20,13 +23,18 @@ export class TaskList implements OnInit {
   count = computed(() => this.tasks().length);
 
   ngOnInit() {
-    const tasks$ = this.taskService.getTasks();
+    this.loadTasks();
 
-    tasks$.subscribe({
-      next: (tasks) => console.log('Tâches reçues :', tasks),
-      error: (err) => console.error('Échec :', err),
-      complete: () => console.log('Terminé'),
-    });
+    interval(30_000)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => this.loadTasks());
+  }
+
+  loadTasks() {
+    this.taskService
+      .getTasks()
+      .pipe(map((tasks) => tasks.filter((task) => !task.completed)))
+      .subscribe((tasks) => this.taskService.setTasks(tasks));
   }
 
   onCompleted(id: number) {

@@ -1,6 +1,16 @@
 <form [formGroup]="form" (ngSubmit)="save()">
   <label for="title">Titre</label>
-  <input id="title" type="text" formControlName="title" />
+  <input id="title" type="text" formControlName="title" aria-describedby="title-error" />
+
+  <p id="title-error" class="error">
+    @if (form.controls.title.touched && form.controls.title.invalid) {
+      @if (form.controls.title.hasError('required')) {
+        Le titre est obligatoire.
+      } @else {
+        3 caractères minimum.
+      }
+    }
+  </p>
 
   <label for="priority">Priorité</label>
   <select id="priority" formControlName="priority">
@@ -9,5 +19,5 @@
     <option value="high">Haute</option>
   </select>
 
-  <button type="submit">Ajouter</button>
+  <button type="submit" [disabled]="form.invalid">Ajouter</button>
 </form>

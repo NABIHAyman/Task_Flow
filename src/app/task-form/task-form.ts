@@ -23,7 +23,8 @@ export class TaskForm {
   save() {
     if (this.form.invalid) return;
 
-    this.taskService.add({ ...this.form.getRawValue(), completed: false });
-    this.form.reset();
+    this.taskService
+      .createTask({ ...this.form.getRawValue(), completed: false })
+      .subscribe(() => this.form.reset());
   }
 }

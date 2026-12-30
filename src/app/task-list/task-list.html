@@ -9,15 +9,18 @@
   <p class="empty">Aucune tâche pour l’instant</p>
 } @else {
   @for (task of tasks(); track task.id) {
-    <app-task-card [task]="task" (completed)="onCompleted($event)" (removed)="onRemoved($event)" />
+    <app-task-card
+      [task]="task"
+      (completed)="onCompleted($event)"
+      (removed)="taskToDelete.set(task)"
+    />
   }
-  <button (click)="confirmClear.set(true)">Vider la liste</button>
 }
 
-@if (confirmClear()) {
-  <app-modal (closed)="confirmClear.set(false)">
-    <h2 modal-title>Vider la liste ?</h2>
-    <p>Toutes les tâches seront supprimées.</p>
-    <button (click)="clear()">Oui, tout supprimer</button>
+@if (taskToDelete(); as task) {
+  <app-modal (closed)="taskToDelete.set(null)">
+    <h2 modal-title>Supprimer cette tâche ?</h2>
+    <p>« {{ task.title }} » sera définitivement supprimée.</p>
+    <button (click)="confirmDelete(task.id)">Oui, supprimer</button>
   </app-modal>
 }

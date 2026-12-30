@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
+import { tap } from 'rxjs';
 import { Task } from './task.model';
 
 @Injectable({ providedIn: 'root' })
@@ -18,21 +19,25 @@ export class TaskService {
     this.state.set(tasks);
   }
 
-  add(task: Omit<Task, 'id'>) {
-    this.state.update((items) => [...items, { ...task, id: Date.now() }]);
+  createTask(task: Omit<Task, 'id'>) {
+    return this.http
+      .post<Task>(this.apiUrl, task)
+      .pipe(tap((created) => this.state.update((items) => [...items, created])));
   }
 
-  complete(id: number) {
-    this.state.update((items) =>
-      items.map((task) => (task.id === id ? { ...task, completed: true } : task)),
-    );
+  updateTask(id: number, changes: Partial<Omit<Task, 'id'>>) {
+    return this.http
+      .patch<Task>(`${this.apiUrl}/${id}`, changes)
+      .pipe(
+        tap((updated) =>
+          this.state.update((items) => items.map((task) => (task.id === id ? updated : task))),
+        ),
+      );
   }
 
-  remove(id: number) {
-    this.state.update((items) => items.filter((task) => task.id !== id));
-  }
-
-  clear() {
-    this.state.set([]);
+  deleteTask(id: number) {
+    return this.http
+      .delete<void>(`${this.apiUrl}/${id}`)
+      .pipe(tap(() => this.state.update((items) => items.filter((task) => task.id !== id))));
   }
 }

@@ -5,6 +5,7 @@ import { interval, map } from 'rxjs';
 import { Modal } from '../modal/modal';
 import { TaskCard } from '../task-card/task-card';
 import { TaskForm } from '../task-form/task-form';
+import { Task } from '../task.model';
 import { TaskService } from '../task.service';
 
 @Component({
@@ -19,7 +20,7 @@ export class TaskList implements OnInit {
 
   tasks = this.taskService.tasks;
   query = signal('');
-  confirmClear = signal(false);
+  taskToDelete = signal<Task | null>(null);
   count = computed(() => this.tasks().length);
 
   ngOnInit() {
@@ -38,15 +39,10 @@ export class TaskList implements OnInit {
   }
 
   onCompleted(id: number) {
-    this.taskService.complete(id);
+    this.taskService.updateTask(id, { completed: true }).subscribe();
   }
 
-  onRemoved(id: number) {
-    this.taskService.remove(id);
-  }
-
-  clear() {
-    this.taskService.clear();
-    this.confirmClear.set(false);
+  confirmDelete(id: number) {
+    this.taskService.deleteTask(id).subscribe(() => this.taskToDelete.set(null));
   }
 }

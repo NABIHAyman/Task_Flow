@@ -5,7 +5,16 @@
 <p>{{ count() }} tâche(s)</p>
 <app-task-form />
 
-@if (tasks().length === 0) {
+@if (error()) {
+  <div class="error" role="alert">
+    <p>{{ error() }}</p>
+    <button (click)="loadTasks()">Réessayer</button>
+  </div>
+}
+
+@if (loading() && tasks().length === 0) {
+  <p role="status">Chargement…</p>
+} @else if (tasks().length === 0 && !error()) {
   <p class="empty">Aucune tâche pour l’instant</p>
 } @else {
   @for (task of tasks(); track task.id) {

@@ -9,7 +9,7 @@
   <p class="empty">Aucune tâche pour l’instant</p>
 } @else {
   @for (task of tasks(); track task.id) {
-    <app-task-card [task]="task" (completed)="onCompleted($event)" />
+    <app-task-card [task]="task" (completed)="onCompleted($event)" (removed)="onRemoved($event)" />
   }
   <button (click)="confirmClear.set(true)">Vider la liste</button>
 }

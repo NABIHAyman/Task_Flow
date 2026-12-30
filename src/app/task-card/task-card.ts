@@ -11,8 +11,13 @@ import { Task } from '../task.model';
 export class TaskCard {
   task = input.required<Task>();
   completed = output<number>();
+  removed = output<number>();
 
   markDone() {
     this.completed.emit(this.task().id);
+  }
+
+  remove() {
+    this.removed.emit(this.task().id);
   }
 }
